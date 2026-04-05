@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseños de Investigación · León & Montero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;
+  --surface:#ffffff;
+  --surface2:#f0efe9;
+  --border:#e2e0d8;
+  --border2:#cccac0;
+  --text:#1a1917;
+  --muted:#6b6860;
+  --dim:#a09e98;
+  --t4:#5b4fcf;
+  --t4bg:#ede9fb;
+  --t5:#c2602a;
+  --t5bg:#fdf0e7;
+  --t6:#1a7a5e;
+  --t6bg:#e6f5ef;
+  --t7:#a0305a;
+  --t7bg:#faedf3;
+  --ta:#2563eb;
+  --tabg:#eff6ff;
+  --tb:#0891b2;
+  --tbbg:#e0f2fe;
+  --tc:#7c3aed;
+  --tcbg:#f5f3ff;
+  --accent:#5b4fcf;
+  --ok:#1a7a5e;
+  --okbg:#e6f5ef;
+  --err:#a0305a;
+  --errbg:#faedf3;
+  --r:10px;
+  --rl:14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#131210;--surface:#1c1b18;--surface2:#242320;--border:#2e2c28;--border2:#3d3b36;
+    --text:#e8e6e0;--muted:#8a8880;--dim:#5a5854;
+    --t4bg:#1e1b35;--t5bg:#2a1e12;--t6bg:#0e2420;--t7bg:#281018;
+    --tabg:#1e2a45;--tbbg:#0d2530;--tcbg:#221a3a;
+    --t4:#a99cf7;--t5:#e8915a;--t6:#5ec9a0;--t7:#e07898;
+    --ta:#60a5fa;--tb:#22d3ee;--tc:#a78bfa;
+  }
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+
+.layout{display:flex;min-height:100vh}
+.sidebar{width:258px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.main{flex:1;padding:40px 48px;max-width:980px}
+
+.brand{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.brand h1{font-family:'Lora',serif;font-size:1.05rem;font-weight:600;line-height:1.35;color:var(--text)}
+.brand p{font-size:.75rem;color:var(--muted);margin-top:3px}
+.nav-group-label{padding:14px 20px 6px;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.nav-btn{display:flex;align-items:center;gap:9px;padding:7px 16px;margin:1px 8px;border-radius:7px;cursor:pointer;font-size:.82rem;color:var(--muted);border:none;background:none;width:calc(100% - 16px);text-align:left;transition:all .15s}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--surface2);color:var(--text);font-weight:500}
+.nav-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nav-badge{margin-left:auto;font-size:.62rem;font-weight:600;padding:1px 6px;border-radius:20px;background:var(--surface2);color:var(--dim);border:1px solid var(--border)}
+.nav-btn.active .nav-badge{background:var(--accent);border-color:var(--accent);color:#fff}
+.sidebar-footer{margin-top:auto;padding:14px 20px;font-size:.72rem;color:var(--dim);border-top:1px solid var(--border)}
+
+.page{display:none;animation:fadeUp .2s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.page-title{font-family:'Lora',serif;font-size:1.85rem;font-weight:600;line-height:1.2;margin-bottom:4px}
+.page-sub{font-size:.85rem;color:var(--muted);margin-bottom:28px;font-style:italic}
+.tema-chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;padding:2px 8px;border-radius:5px;margin-right:8px;vertical-align:2px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px 22px;margin-bottom:14px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:20px}
+.card-grid .card{margin-bottom:0}
+.card h3{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card p,.card li{font-size:.84rem;color:var(--muted);line-height:1.6}
+.card ul{padding-left:16px}
+.card li{margin-bottom:4px}
+.accent-bar{border-left:3px solid;padding-left:16px;border-radius:0}
+
+.callout{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;font-size:.84rem;color:var(--muted);line-height:1.65}
+.callout strong{color:var(--text);font-weight:500}
+.callout.info{border-color:var(--ta);background:var(--tabg)}
+.callout.ok{border-color:var(--t6);background:var(--okbg)}
+.callout.warn{border-color:var(--t5);background:var(--t5bg)}
+
+.sec{display:flex;align-items:center;gap:10px;margin:24px 0 14px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.tab-bar{display:flex;gap:4px;margin-bottom:22px;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.8rem;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;font-weight:500}
+.tab:hover{background:var(--surface2);color:var(--text)}
+.tab.active{color:#fff;border-color:transparent}
+
+.stat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;text-align:center}
+.stat-n{font-family:'Lora',serif;font-size:2rem;font-weight:600;line-height:1;display:block}
+.stat-l{font-size:.7rem;color:var(--muted);margin-top:3px}
+
+.design-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px;cursor:pointer;transition:all .18s;border-top:3px solid}
+.design-card:hover{transform:translateY(-2px);border-color:var(--border2);border-top-color:inherit}
+.design-card .dc-icon{font-size:1.6rem;margin-bottom:10px}
+.design-card h2{font-size:.95rem;font-weight:600;margin-bottom:5px}
+.design-card p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.tag{font-size:.68rem;padding:2px 8px;border-radius:4px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-family:'JetBrains Mono',monospace}
+
+.quiz-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:22px;margin-top:6px}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.quiz-header h3{font-size:.9rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:7px}
+.quiz-prog{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)}
+.quiz-q{font-size:.88rem;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.55}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;transition:all .14s;font-size:.83rem;color:var(--muted);text-align:left;width:100%;font-family:'Inter',sans-serif}
+.opt:hover:not(.locked){border-color:var(--border2);color:var(--text)}
+.opt-letter{width:20px;height:20px;border-radius:4px;flex-shrink:0;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:600;font-family:'JetBrains Mono',monospace;margin-top:1px}
+.opt.correct{border-color:var(--ok);background:var(--okbg);color:var(--text)}
+.opt.correct .opt-letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--err);background:var(--errbg);color:var(--text)}
+.opt.wrong .opt-letter{background:var(--err);border-color:var(--err);color:#fff}
+.opt.locked{cursor:default}
+.feedback{margin-top:12px;padding:11px 14px;border-radius:8px;font-size:.82rem;line-height:1.6;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--okbg);border:1px solid var(--ok);color:var(--ok)}
+.feedback.err{background:var(--errbg);border:1px solid var(--err);color:var(--err)}
+.quiz-nav{display:flex;gap:8px;margin-top:14px;align-items:center}
+.btn{padding:7px 16px;border-radius:7px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:.8rem;cursor:pointer;transition:all .14s;font-family:'Inter',sans-serif;font-weight:500}
+.btn:hover{background:var(--surface);color:var(--text);border-color:var(--border2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:.88}
+.score-pill{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)}
+
+.fc-scene{perspective:1000px;cursor:pointer;margin-bottom:12px}
+.fc{width:100%;min-height:148px;position:relative;transform-style:preserve-3d;transition:transform .45s ease}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:24px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.fc-back{transform:rotateY(180deg)}
+.fc-label{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fc-term{font-family:'Lora',serif;font-size:1.3rem;font-weight:600;color:var(--text)}
+.fc-def{font-size:.84rem;color:var(--muted);line-height:1.6;max-width:560px}
+.fc-nav{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px}
+.fc-count{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--dim)}
+
+.tbl-wrap{overflow-x:auto;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+th{background:var(--surface2);color:var(--muted);padding:9px 13px;font-weight:600;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-weight:500;color:var(--text);white-space:nowrap}
+
+.diagram-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:16px;overflow-x:auto}
+.diagram-box svg{max-width:100%}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pill{font-size:.75rem;padding:4px 12px;border-radius:20px;border:1px solid;font-weight:500}
+
+.step-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:12px 0}
+.step-box{border-radius:8px;padding:8px 14px;font-size:.78rem;font-weight:600;text-align:center;border:2px solid;min-width:90px}
+.step-arr{color:var(--dim);padding:0 6px;font-size:1rem;flex-shrink:0}
+
+/* concept map home */
+.cmap-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:24px;margin-bottom:20px;overflow-x:auto}
+.cmap-wrap svg{display:block;margin:0 auto}
+
+@media(max-width:700px){
+  .sidebar{width:100%;height:auto;position:static}
+  .main{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <h1>Diseños<br>Aplicados</h1>
+    <p>León &amp; Montero · Tema 4</p>
+  </div>
+
+  <div class="nav-group-label">Inicio</div>
+  <button class="nav-btn active" onclick="show('home')">
+    <span class="nav-dot" style="background:var(--accent)"></span>Mapa general
+  </button>
+
+  <div class="nav-group-label">Cuasiexperimentales</div>
+  <button class="nav-btn" onclick="show('cuasi_intro')">
+    <span class="nav-dot" style="background:var(--tc)"></span>Qué son<span class="nav-badge">CE</span>
+  </button>
+  <button class="nav-btn" onclick="show('prepost_solo')">
+    <span class="nav-dot" style="background:var(--tc)"></span>Pre-post solo grupo<span class="nav-badge">CE1</span>
+  </button>
+  <button class="nav-btn" onclick="show('prepost_cuasi')">
+    <span class="nav-dot" style="background:var(--tc)"></span>Pre-post cuasicontrol<span class="nav-badge">CE2</span>
+  </button>
+  <button class="nav-btn" onclick="show('prepost_cohorte')">
+    <span class="nav-dot" style="background:var(--tc)"></span>Pre-post cohorte ant.<span class="nav-badge">CE3</span>
+  </button>
+  <button class="nav-btn" onclick="show('serie_simple')">
+    <span class="nav-dot" style="background:var(--tc)"></span>Serie temporal simple<span class="nav-badge">CE4</span>
+  </button>
+  <button class="nav-btn" onclick="show('serie_cuasi')">
+    <span class="nav-dot" style="background:var(--tc)"></span>Serie temp. cuasicontrol<span class="nav-badge">CE5</span>
+  </button>
+
+  <div class="nav-group-label">Ex post facto · Retrospectivos</div>
+  <button class="nav-btn" onclick="show('epf_intro')">
+    <span class="nav-dot" style="background:var(--ta)"></span>Qué son<span class="nav-badge">EPF</span>
+  </button>
+  <button class="nav-btn" onclick="show('retro_simple')">
+    <span class="nav-dot" style="background:var(--ta)"></span>Retrospectivo simple<span class="nav-badge">R1</span>
+  </button>
+  <button class="nav-btn" onclick="show('retro_cuasi')">
+    <span class="nav-dot" style="background:var(--ta)"></span>Con cuasi control<span class="nav-badge">R2</span>
+  </button>
+  <button class="nav-btn" onclick="show('retro_unico')">
+    <span class="nav-dot" style="background:var(--ta)"></span>Grupo único<span class="nav-badge">R3</span>
+  </button>
+
+  <div class="nav-group-label">Ex post facto · Prospectivos</div>
+  <button class="nav-btn" onclick="show('pros_simple')">
+    <span class="nav-dot" style="background:var(--tb)"></span>Prospectivo simple<span class="nav-badge">P1</span>
+  </button>
+  <button class="nav-btn" onclick="show('pros_factorial')">
+    <span class="nav-dot" style="background:var(--tb)"></span>Prospectivo factorial<span class="nav-badge">P2</span>
+  </button>
+  <button class="nav-btn" onclick="show('pros_unico')">
+    <span class="nav-dot" style="background:var(--tb)"></span>Grupo único prosp.<span class="nav-badge">P3</span>
+  </button>
+
+  <div class="nav-group-label">Herramientas</div>
+  <button class="nav-btn" onclick="show('compare')">
+    <span class="nav-dot" style="background:#888"></span>Comparativa
+  </button>
+  <button class="nav-btn" onclick="show('flashcards')">
+    <span class="nav-dot" style="background:#888"></span>Flashcards
+  </button>
+  <button class="nav-btn" onclick="show('quiz')">
+    <span class="nav-dot" style="background:#888"></span>Quiz general
+  </button>
+
+  <div class="sidebar-footer">Curso 2024–2025 · Tema 4</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══════════════════════════════════════ HOME ══════════════════════════════════════ -->
+<div id="home" class="page active">
+  <div class="page-title">Diseños Aplicados</div>
+  <div class="page-sub">Estrategia asociativa y estrategia manipulativa · León &amp; Montero, Cap. 10–11</div>
+
+  <div class="stat-row">
+    <div class="stat"><span class="stat-n" style="color:var(--ta)">3</span><div class="stat-l">Diseños retro.</div></div>
+    <div class="stat"><span class="stat-n" style="color:var(--tb)">3</span><div class="stat-l">Diseños prosp.</div></div>
+    <div class="stat"><span class="stat-n" style="color:var(--tc)">5</span><div class="stat-l">Cuasiexp.</div></div>
+    <div class="stat"><span class="stat-n" style="color:var(--t6)">24+</span><div class="stat-l">Preguntas</div></div>
+  </div>
+
+  <div class="callout info"><strong>Idea central:</strong> Los diseños aplicados estudian fenómenos en los que <strong>no es posible manipular ni asignar aleatoriamente</strong> la variable independiente. Se dividen en dos grandes familias: los <strong>ex post facto</strong> (estrategia asociativa, el hecho ya ocurrió) y los <strong>cuasiexperimentales</strong> (estrategia manipulativa, se aplica un tratamiento pero sin asignación aleatoria).</div>
+
+  <div class="sec">Mapa conceptual — haz clic en cualquier nodo para navegar</div>
+  <div class="cmap-wrap">
+    <svg width="100%" viewBox="0 0 1060 620" font-family="Inter,sans-serif">
+      <defs>
+        <marker id="arr"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#a09e98" stroke-width="1.5" stroke-linecap="round"/></marker>
+        <marker id="arr_a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/></marker>
+        <marker id="arr_b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#0891b2" stroke-width="1.5" stroke-linecap="round"/></marker>
+        <marker id="arr_c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/></marker>
+      </defs>
+
+      <!-- ══ ROOT ══ -->
+      <rect x="380" y="18" width="300" height="54" rx="14" fill="#ede9fb" stroke="#5b4fcf" stroke-width="2.2"/>
+      <text x="530" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#3d2fa8">Diseños Aplicados</text>
+      <text x="530" y="59" text-anchor="middle" font-size="10" fill="#6b60c0">Tema 4 · León &amp; Montero</text>
+
+      <!-- root → L branch (EPF) -->
+      <line x1="450" y1="72" x2="230" y2="138" stroke="#a09e98" stroke-width="1.6" marker-end="url(#arr)"/>
+      <!-- root → R branch (Cuasi) -->
+      <line x1="610" y1="72" x2="780" y2="138" stroke="#a09e98" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- ══ L1: EX POST FACTO ══ -->
+      <rect x="100" y="142" width="260" height="50" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2" style="cursor:pointer" onclick="show('epf_intro')"/>
+      <text x="230" y="163" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af" style="cursor:pointer" onclick="show('epf_intro')">Diseños ex post facto</text>
+      <text x="230" y="180" text-anchor="middle" font-size="10" fill="#3b82f6" style="cursor:pointer" onclick="show('epf_intro')">(estrategia asociativa)</text>
+
+      <!-- EPF → Retro -->
+      <line x1="185" y1="192" x2="130" y2="252" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr_a)"/>
+      <!-- EPF → Prosp -->
+      <line x1="275" y1="192" x2="330" y2="252" stroke="#0891b2" stroke-width="1.4" marker-end="url(#arr_b)"/>
+
+      <!-- ══ L2a: EPF RETROSPECTIVOS ══ -->
+      <rect x="30" y="256" width="200" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="130" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">EPF Retrospectivos</text>
+      <text x="130" y="291" text-anchor="middle" font-size="9" fill="#3b82f6">VI y VD ya ocurrieron</text>
+
+      <!-- Retro → R1 -->
+      <line x1="72"  y1="302" x2="55"  y2="368" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_a)"/>
+      <!-- Retro → R2 -->
+      <line x1="130" y1="302" x2="130" y2="368" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_a)"/>
+      <!-- Retro → R3 -->
+      <line x1="188" y1="302" x2="205" y2="368" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_a)"/>
+
+      <!-- R1 (x=8, centre=63) -->
+      <rect x="8"  y="372" width="110" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" style="cursor:pointer" onclick="show('retro_simple')"/>
+      <text x="63" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af" style="cursor:pointer" onclick="show('retro_simple')">Retrospectivo</text>
+      <text x="63" y="407" text-anchor="middle" font-size="9.5" fill="#3b82f6" style="cursor:pointer" onclick="show('retro_simple')">Simple</text>
+      <text x="63" y="422" text-anchor="middle" font-size="8.5" fill="#93c5fd" style="cursor:pointer" onclick="show('retro_simple')">→ χ², %</text>
+
+      <!-- R2 (x=124, centre=179) — gap of 6px from R1 -->
+      <rect x="124" y="372" width="110" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" style="cursor:pointer" onclick="show('retro_cuasi')"/>
+      <text x="179" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af" style="cursor:pointer" onclick="show('retro_cuasi')">Cuasi</text>
+      <text x="179" y="407" text-anchor="middle" font-size="9.5" fill="#3b82f6" style="cursor:pointer" onclick="show('retro_cuasi')">control</text>
+      <text x="179" y="422" text-anchor="middle" font-size="8.5" fill="#93c5fd" style="cursor:pointer" onclick="show('retro_cuasi')">→ correlación</text>
+
+      <!-- R3 (x=240, centre=295) — gap of 6px from R2 -->
+      <rect x="240" y="372" width="110" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" style="cursor:pointer" onclick="show('retro_unico')"/>
+      <text x="295" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af" style="cursor:pointer" onclick="show('retro_unico')">Grupo</text>
+      <text x="295" y="407" text-anchor="middle" font-size="9.5" fill="#3b82f6" style="cursor:pointer" onclick="show('retro_unico')">único retro.</text>
+      <text x="295" y="422" text-anchor="middle" font-size="8.5" fill="#93c5fd" style="cursor:pointer" onclick="show('retro_unico')">→ correlación</text>
+
+      <!-- ══ L2b: EPF PROSPECTIVOS ══ -->
+      <rect x="310" y="256" width="200" height="46" rx="9" fill="#e0f2fe" stroke="#0891b2" stroke-width="1.6"/>
+      <text x="410" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e7490">EPF Prospectivos</text>
+      <text x="410" y="291" text-anchor="middle" font-size="9" fill="#0891b2">VI sí · VD pendiente</text>
+
+      <!-- Prosp → P1 -->
+      <line x1="318" y1="302" x2="315" y2="368" stroke="#0891b2" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_b)"/>
+      <!-- Prosp → P2 -->
+      <line x1="370" y1="302" x2="375" y2="368" stroke="#0891b2" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_b)"/>
+      <!-- Prosp → P3 -->
+      <line x1="432" y1="302" x2="445" y2="368" stroke="#0891b2" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_b)"/>
+
+      <!-- P1 (x=360, gap 5 from R3 end at 350) -->
+      <rect x="358" y="372" width="110" height="56" rx="8" fill="#e0f2fe" stroke="#0891b2" stroke-width="1.4" style="cursor:pointer" onclick="show('pros_simple')"/>
+      <text x="413" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490" style="cursor:pointer" onclick="show('pros_simple')">Prosp.</text>
+      <text x="413" y="407" text-anchor="middle" font-size="9.5" fill="#0891b2" style="cursor:pointer" onclick="show('pros_simple')">Simple</text>
+      <text x="413" y="422" text-anchor="middle" font-size="8.5" fill="#67e8f9" style="cursor:pointer" onclick="show('pros_simple')">→ ANOVA</text>
+
+      <!-- P2 -->
+      <rect x="474" y="372" width="110" height="56" rx="8" fill="#e0f2fe" stroke="#0891b2" stroke-width="1.4" style="cursor:pointer" onclick="show('pros_factorial')"/>
+      <text x="529" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490" style="cursor:pointer" onclick="show('pros_factorial')">Prosp.</text>
+      <text x="529" y="407" text-anchor="middle" font-size="9.5" fill="#0891b2" style="cursor:pointer" onclick="show('pros_factorial')">Factorial</text>
+      <text x="529" y="422" text-anchor="middle" font-size="8.5" fill="#67e8f9" style="cursor:pointer" onclick="show('pros_factorial')">→ ANOVA 2f</text>
+
+      <!-- P3 -->
+      <rect x="590" y="372" width="110" height="56" rx="8" fill="#e0f2fe" stroke="#0891b2" stroke-width="1.4" style="cursor:pointer" onclick="show('pros_unico')"/>
+      <text x="645" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490" style="cursor:pointer" onclick="show('pros_unico')">Grupo</text>
+      <text x="645" y="407" text-anchor="middle" font-size="9.5" fill="#0891b2" style="cursor:pointer" onclick="show('pros_unico')">único prosp.</text>
+      <text x="645" y="422" text-anchor="middle" font-size="8.5" fill="#67e8f9" style="cursor:pointer" onclick="show('pros_unico')">→ Reg. múlt.</text>
+
+      <!-- ══ R1: CUASIEXPERIMENTALES ══ -->
+      <rect x="670" y="142" width="320" height="50" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" style="cursor:pointer" onclick="show('cuasi_intro')"/>
+      <text x="830" y="163" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6" style="cursor:pointer" onclick="show('cuasi_intro')">Diseños cuasiexperimentales</text>
+      <text x="830" y="180" text-anchor="middle" font-size="10" fill="#7c3aed" style="cursor:pointer" onclick="show('cuasi_intro')">(estrategia manipulativa)</text>
+
+      <!-- Cuasi → Pre-post -->
+      <line x1="748" y1="192" x2="690" y2="252" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr_c)"/>
+      <!-- Cuasi → Serie -->
+      <line x1="912" y1="192" x2="870" y2="252" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr_c)"/>
+
+      <!-- ══ R2a: PRE-POST ══ -->
+      <rect x="576" y="256" width="220" height="46" rx="9" fill="#ede9fb" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="686" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Pre-post</text>
+      <text x="686" y="291" text-anchor="middle" font-size="9" fill="#7c3aed">antes y después del tto.</text>
+
+      <!-- Pre-post → CE1 -->
+      <line x1="624" y1="302" x2="537" y2="368" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_c)"/>
+      <!-- Pre-post → CE2 -->
+      <line x1="686" y1="302" x2="653" y2="368" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_c)"/>
+      <!-- Pre-post → CE3 -->
+      <line x1="748" y1="302" x2="763" y2="368" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_c)"/>
+
+      <!-- CE1 (x=490, centre=545) -->
+      <rect x="490" y="372" width="106" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" style="cursor:pointer" onclick="show('prepost_solo')"/>
+      <text x="543" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" style="cursor:pointer" onclick="show('prepost_solo')">Solo</text>
+      <text x="543" y="407" text-anchor="middle" font-size="9.5" fill="#7c3aed" style="cursor:pointer" onclick="show('prepost_solo')">grupo</text>
+      <text x="543" y="422" text-anchor="middle" font-size="8.5" fill="#c4b5fd" style="cursor:pointer" onclick="show('prepost_solo')">→ t Student</text>
+
+      <!-- CE2 (x=600, centre=653) — gap 4 from CE1 -->
+      <rect x="600" y="372" width="106" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" style="cursor:pointer" onclick="show('prepost_cuasi')"/>
+      <text x="653" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" style="cursor:pointer" onclick="show('prepost_cuasi')">Cuasi</text>
+      <text x="653" y="407" text-anchor="middle" font-size="9.5" fill="#7c3aed" style="cursor:pointer" onclick="show('prepost_cuasi')">control</text>
+      <text x="653" y="422" text-anchor="middle" font-size="8.5" fill="#c4b5fd" style="cursor:pointer" onclick="show('prepost_cuasi')">→ ANOVA 2f</text>
+
+      <!-- CE3 (x=710, centre=763) — gap 4 from CE2 -->
+      <rect x="710" y="372" width="106" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" style="cursor:pointer" onclick="show('prepost_cohorte')"/>
+      <text x="763" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" style="cursor:pointer" onclick="show('prepost_cohorte')">Cohorte</text>
+      <text x="763" y="407" text-anchor="middle" font-size="9.5" fill="#7c3aed" style="cursor:pointer" onclick="show('prepost_cohorte')">anterior</text>
+      <text x="763" y="422" text-anchor="middle" font-size="8.5" fill="#c4b5fd" style="cursor:pointer" onclick="show('prepost_cohorte')">→ ANOVA 2f</text>
+
+      <!-- ══ R2b: SERIE TEMPORAL ══ -->
+      <rect x="750" y="256" width="170" height="46" rx="9" fill="#ede9fb" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="835" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Serie temporal</text>
+      <text x="835" y="291" text-anchor="middle" font-size="9" fill="#7c3aed">interrumpida</text>
+
+      <!-- Serie → CE4 -->
+      <line x1="810" y1="302" x2="883" y2="368" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_c)"/>
+      <!-- Serie → CE5 -->
+      <line x1="890" y1="302" x2="999" y2="368" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#arr_c)"/>
+
+      <!-- CE4 (x=828, centre=881) — gap 12 from CE3 end 816 -->
+      <rect x="828" y="372" width="110" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" style="cursor:pointer" onclick="show('serie_simple')"/>
+      <text x="883" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" style="cursor:pointer" onclick="show('serie_simple')">Serie</text>
+      <text x="883" y="407" text-anchor="middle" font-size="9.5" fill="#7c3aed" style="cursor:pointer" onclick="show('serie_simple')">simple</text>
+      <text x="883" y="422" text-anchor="middle" font-size="8.5" fill="#c4b5fd" style="cursor:pointer" onclick="show('serie_simple')">→ ANOVA MR</text>
+
+      <!-- CE5 (x=944, centre=999) — inside 1010 viewbox -->
+      <rect x="944" y="372" width="110" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" style="cursor:pointer" onclick="show('serie_cuasi')"/>
+      <text x="999" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" style="cursor:pointer" onclick="show('serie_cuasi')">Serie +</text>
+      <text x="999" y="407" text-anchor="middle" font-size="9.5" fill="#7c3aed" style="cursor:pointer" onclick="show('serie_cuasi')">cuasicontrol</text>
+      <text x="999" y="422" text-anchor="middle" font-size="8.5" fill="#c4b5fd" style="cursor:pointer" onclick="show('serie_cuasi')">→ ANOVA 2f</text>
+
+      <!-- ══ LEGEND ══ -->
+      <rect x="10" y="510" width="1038" height="100" rx="10" fill="#f0efe9" stroke="#e2e0d8" stroke-width="1"/>
+      <text x="24" y="530" font-size="9" font-weight="700" fill="#a09e98" letter-spacing="1.2">LEYENDA</text>
+
+      <circle cx="100" cy="527" r="6" fill="#2563eb"/>
+      <text x="112" y="531" font-size="9.5" fill="#4b5563" font-weight="500">EPF Retrospectivo</text>
+      <circle cx="260" cy="527" r="6" fill="#0891b2"/>
+      <text x="272" y="531" font-size="9.5" fill="#4b5563" font-weight="500">EPF Prospectivo</text>
+      <circle cx="420" cy="527" r="6" fill="#7c3aed"/>
+      <text x="432" y="531" font-size="9.5" fill="#4b5563" font-weight="500">Cuasiexperimental</text>
+
+      <line x1="24" y1="551" x2="50" y2="551" stroke="#a09e98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+      <text x="56" y="555" font-size="9" fill="#6b6860">Nivel hoja (clicable → navega a esa sección)</text>
+
+      <line x1="350" y1="551" x2="376" y2="551" stroke="#a09e98" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="382" y="555" font-size="9" fill="#6b6860">Rama principal (clicable → intro del grupo)</text>
+
+      <text x="24" y="580" font-size="9" fill="#6b6860"><tspan font-weight="600">MR</tspan> = medidas repetidas  ·  <tspan font-weight="600">2f</tspan> = dos factores  ·  <tspan font-weight="600">ANOVA 1f MR</tspan> = ANOVA un factor con medidas repetidas  ·  <tspan font-weight="600">Reg. múlt.</tspan> = regresión múltiple</text>
+      <text x="24" y="598" font-size="9" fill="#9ca3af">Haz clic en cualquier nodo coloreado para ir directamente a esa sección.</text>
+    </svg>
+  </div>
+
+  <div class="sec">Elige una familia para explorar</div>
+  <div class="card-grid">
+    <div class="design-card" style="border-top-color:var(--ta)" onclick="show('epf_intro')">
+      <div class="dc-icon">🔍</div>
+      <h2 style="color:var(--ta)">Ex post facto Retrospectivos</h2>
+      <p>El hecho ya ocurrió. Se buscan causas mirando hacia atrás. Tres variantes según grupos y VD.</p>
+      <div class="tags"><span class="tag">Simple</span><span class="tag">Cuasi control</span><span class="tag">Grupo único</span></div>
+    </div>
+    <div class="design-card" style="border-top-color:var(--tb)" onclick="show('pros_simple')">
+      <div class="dc-icon">🔭</div>
+      <h2 style="color:var(--tb)">Ex post facto Prospectivos</h2>
+      <p>Las causas ya ocurrieron, pero los efectos están por medir. Se forman grupos según la VI.</p>
+      <div class="tags"><span class="tag">Simple</span><span class="tag">Factorial</span><span class="tag">Grupo único</span></div>
+    </div>
+    <div class="design-card" style="border-top-color:var(--tc)" onclick="show('cuasi_intro')">
+      <div class="dc-icon">⚗️</div>
+      <h2 style="color:var(--tc)">Cuasiexperimentales</h2>
+      <p>Diseños con tratamiento manipulado pero sin asignación aleatoria. Pre-post y series temporales.</p>
+      <div class="tags"><span class="tag">Pre-post</span><span class="tag">Serie temporal</span><span class="tag">Cuasicontrol</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ EPF INTRO ══════════════════════ -->
+<div id="epf_intro" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tabg);color:var(--ta)">EPF</span>Diseños Ex Post Facto</div>
+  <div class="page-sub">Estrategia asociativa · Cap. 10</div>
+
+  <div class="callout info"><strong>Definición:</strong> "Ex-post-facto" significa <strong>después de hecho</strong>. Primero se produce el hecho y después el investigador analiza las posibles causas y consecuencias. <strong>No se modifica</strong> el fenómeno o situación objeto de análisis.</div>
+
+  <div class="sec">Las dos grandes familias</div>
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--ta)">
+      <h3>🔁 Retrospectivos</h3>
+      <p>Han ocurrido <strong>tanto las causas (VI) como las consecuencias (VD)</strong>. El investigador mide la VD y busca hacia atrás las posibles VI que la expliquen.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--tb)">
+      <h3>🔭 Prospectivos</h3>
+      <p>Han ocurrido las causas (VI) <strong>pero no las consecuencias (VD)</strong>. Se forman grupos según la VI ya existente y se espera a medir la VD.</p>
+    </div>
+  </div>
+
+  <div class="callout warn"><strong>Principio clave:</strong> En ambos casos se busca <strong>covariación</strong> entre variables, no causalidad. Covariación → posible explicación. Causación ≠ covariación.</div>
+
+  <div class="sec">Ejemplo 1 — accidentes de tráfico (Retrospectivo)</div>
+  <div class="card">
+    <p>Ha habido un incremento en el número de accidentes de tráfico mortales en una comunidad autónoma. El investigador reconstruye lo sucedido estudiando estadísticas, examinando los puntos de accidentes y tomando declaraciones de víctimas y testigos. A partir de ahí, identifica posibles VI: velocidad excesiva, malas condiciones de la carretera, conducción descuidada, consumo de alcohol/drogas, etc.</p>
+  </div>
+
+  <div class="sec">Ejemplo 2 — CI y calificaciones (Retrospectivo/Prospectivo)</div>
+  <div class="card">
+    <p>Se quiere estudiar si el cociente intelectual (CI) de los alumnos guarda relación con su calificación en un examen. Se mide el CI del grupo de estudiantes y también se obtienen sus calificaciones. Se comprueba si los alumnos con altos valores de CI tienden a mostrar altas calificaciones.</p>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_epf_intro"></div>
+</div>
+
+<!-- ══════════════════════ RETRO SIMPLE ══════════════════════ -->
+<div id="retro_simple" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tabg);color:var(--ta)">R1</span>Diseño Retrospectivo Simple</div>
+  <div class="page-sub">Búsqueda de coincidencias · Cap. 10</div>
+
+  <div class="callout info"><strong>Lógica:</strong> La medida de la VD <strong>no varía</strong> (todos los casos tienen el mismo valor en la VD). Se busca si los casos "se parecen" también en alguna otra característica (VI). La selección de las VI se hace a partir del marco teórico.</div>
+
+  <div class="sec">Procedimiento</div>
+  <div class="step-row">
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Medir la VD</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Buscar VI hacia atrás</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Buscar coincidencias</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Descartar VI sin coincidencia</div>
+  </div>
+
+  <div class="sec">Ejemplo de tabla de datos</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Participante</th><th>VD (fija)</th><th>VI 1</th><th>VI 2</th><th>VI 3</th><th>VI 4</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>1 ✓</td><td>1</td><td>5</td><td>4</td></tr>
+        <tr><td>2</td><td>1</td><td>1 ✓</td><td>3</td><td>5</td><td>1</td></tr>
+        <tr><td>3</td><td>1</td><td>1 ✓</td><td>2</td><td>0</td><td>3</td></tr>
+        <tr><td>4</td><td>1</td><td>1 ✓</td><td>4</td><td>5</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok"><strong>Interpretación del ejemplo:</strong> VI 1 presenta perfecta correspondencia con la VD → posible explicación. VI 2 y VI 4 son desechables (no coinciden). VI 3 podría explicar algunos casos.</div>
+
+  <div class="sec">Características</div>
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Diseño muy débil</h3>
+      <ul>
+        <li>Solo se observan <strong>coincidencias</strong>, no covariaciones.</li>
+        <li>Difícil descartar <strong>explicaciones alternativas</strong>.</li>
+        <li>Riesgo de <strong>sesgo del investigador</strong> al elegir las VI retrospectivamente.</li>
+      </ul>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>Porcentajes y chi cuadrado (χ²).</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_retro_simple"></div>
+</div>
+
+<!-- ══════════════════════ RETRO CUASI ══════════════════════ -->
+<div id="retro_cuasi" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tabg);color:var(--ta)">R2</span>Diseño Retrospectivo con Grupo Cuasicontrol</div>
+  <div class="page-sub">Búsqueda de covariaciones · Cap. 10</div>
+
+  <div class="callout info"><strong>Diferencia clave con el simple:</strong> La medida de la VD <strong>sí varía</strong>. Se cuenta con un <em>grupo clave</em> (con el valor de interés en la VD) y un <em>grupo cuasicontrol</em> (sin ese valor). Se introducen variables controladas con el mismo valor en ambos grupos.</div>
+
+  <div class="sec">Estructura</div>
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--ta)">
+      <h3>🔑 Grupo clave</h3>
+      <p>Presenta el valor de interés en la VD. Ejemplo: personas que han sufrido un accidente.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--dim)">
+      <h3>⚖️ Grupo cuasicontrol</h3>
+      <p>No presenta ese valor en la VD. Ejemplo: personas que no han tenido accidente. <strong>Variables controladas</strong> igualadas entre grupos.</p>
+    </div>
+  </div>
+
+  <div class="sec">Ejemplo de tabla comparativa</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Sujeto</th><th>VD</th><th>VC1</th><th>VC2</th><th>VI1</th><th>VI2</th><th>VI3</th><th>VI4</th></tr></thead>
+      <tbody>
+        <tr><td>1 (clave)</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>5</td><td>4</td></tr>
+        <tr><td>2 (clave)</td><td>1</td><td>0</td><td>1</td><td>1</td><td>3</td><td>5</td><td>1</td></tr>
+        <tr><td>3 (clave)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>0</td><td>3</td></tr>
+        <tr><td>4 (clave)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>4</td><td>5</td><td>2</td></tr>
+        <tr><td>5 (cuasicontrol)</td><td>0</td><td>0</td><td>1</td><td>1</td><td>3</td><td>0</td><td>3</td></tr>
+        <tr><td>6 (cuasicontrol)</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+        <tr><td>7 (cuasicontrol)</td><td>0</td><td>1</td><td>1</td><td>1</td><td>2</td><td>0</td><td>3</td></tr>
+        <tr><td>8 (cuasicontrol)</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Mayor validez interna</h3>
+      <p>Se analizan <strong>covariaciones</strong> en lugar de meras coincidencias. Grado de seguridad en la relación VD–VI superior al diseño simple.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Limitación persistente</h3>
+      <p>Sigue existiendo el riesgo de <strong>variables enmascaradas</strong> (terceras variables que explican la relación).</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>Correlaciones entre VI y VD.</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_retro_cuasi"></div>
+</div>
+
+<!-- ══════════════════════ RETRO UNICO ══════════════════════ -->
+<div id="retro_unico" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tabg);color:var(--ta)">R3</span>Diseño Retrospectivo de Grupo Único</div>
+  <div class="page-sub">Mayor validez externa · Cap. 10</div>
+
+  <div class="callout info"><strong>Clave:</strong> La medida de la VD <strong>sí varía</strong>. Se toma un número <strong>elevado de participantes</strong> para garantizar la mayor representatividad de los valores de las variables implicadas.</div>
+
+  <div class="sec">Procedimiento</div>
+  <div class="step-row">
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Grupo único (N grande)</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Medir VD y VI</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Calcular correlaciones</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--ta);color:var(--ta);background:var(--tabg)">Descartar VI sin correlación</div>
+  </div>
+
+  <div class="sec">Ejemplo de resultados (N=100)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Correlación con VD (Rxy)</th><th>Interpretación</th></tr></thead>
+      <tbody>
+        <tr><td>VI 1</td><td>Constante</td><td>No aporta información (no varía)</td></tr>
+        <tr><td>VI 2</td><td>≈ .10</td><td>Sin relación relevante</td></tr>
+        <tr><td>VI 3</td><td>.80</td><td>Relación fuerte → posible explicación</td></tr>
+        <tr><td>VI 4</td><td>.64</td><td>Relación moderada → posible co-explicación</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Validez interna</h3>
+      <p><strong>Igual</strong> que el diseño con grupo cuasicontrol: se analizan covariaciones. Sigue habiendo riesgo de variables enmascaradas.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>🌐 Mejor validez externa</h3>
+      <p>La muestra grande y variada mejora la capacidad de <strong>generalizar</strong> los resultados.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>Correlaciones (Pearson, Spearman según escala de medida).</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_retro_unico"></div>
+</div>
+
+<!-- ══════════════════════ PROSP SIMPLE ══════════════════════ -->
+<div id="pros_simple" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tbbg);color:var(--tb)">P1</span>Diseño Prospectivo Simple</div>
+  <div class="page-sub">Grupos naturales y medida prospectiva de la VD · Cap. 10</div>
+
+  <div class="callout info"><strong>Lógica:</strong> Se forman grupos según la VI (que ya existe en los participantes de forma natural, sin manipulación). Luego se mide la VD. Se analiza la relación entre VI y VD.</div>
+
+  <div class="sec">Procedimiento</div>
+  <div class="step-row">
+    <div class="step-box" style="border-color:var(--tb);color:var(--tb);background:var(--tbbg)">1. Selección de grupos según VI</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--tb);color:var(--tb);background:var(--tbbg)">2. Medir VD</div>
+    <span class="step-arr">→</span>
+    <div class="step-box" style="border-color:var(--tb);color:var(--tb);background:var(--tbbg)">3. Analizar relación VI–VD</div>
+  </div>
+
+  <div class="callout ok"><strong>Grupos naturales:</strong> Cuando las características de interés (VI) vienen dadas en los participantes de forma natural (sexo, diagnóstico, nivel educativo…), se denominan <em>grupos naturales</em> (Shaughnessy et al., 2014). No hay manipulación experimental.</div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Ventajas</h3>
+      <ul>
+        <li>La medida de la VI <strong>antecede</strong> a la VD.</li>
+        <li>Desaparece el <strong>sesgo retrospectivo</strong> en la búsqueda de VI.</li>
+      </ul>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Limitaciones</h3>
+      <ul>
+        <li><strong>Baja validez externa</strong> si los grupos no son representativos.</li>
+        <li><strong>Sesgo de selección</strong>: presencia de variables enmascaradas.</li>
+      </ul>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>Diferencia de medias (prueba t) o ANOVA de un factor.</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_pros_simple"></div>
+</div>
+
+<!-- ══════════════════════ PROSP FACTORIAL ══════════════════════ -->
+<div id="pros_factorial" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tbbg);color:var(--tb)">P2</span>Diseño Prospectivo Factorial</div>
+  <div class="page-sub">Dos o más variables independientes · Cap. 10</div>
+
+  <div class="callout info"><strong>Diferencia con el simple:</strong> Se tienen <strong>dos o más VI</strong>. Los grupos se forman combinando todos los niveles de todas las VI. Sigue sin haber manipulación experimental: solo selección.</div>
+
+  <div class="sec">Ejemplo — Motivación × Conocimiento sobre VD (rendimiento)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Motivación ALTA</th><th>Motivación BAJA</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Conocimiento ALTO</td><td>Grupo motivación alta + conocimiento alto</td><td>Grupo motivación baja + conocimiento alto</td></tr>
+        <tr><td>Conocimiento BAJO</td><td>Grupo motivación alta + conocimiento bajo</td><td>Grupo motivación baja + conocimiento bajo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Ventaja clave</h3>
+      <p>Al cruzar varias VI, el posible <strong>sesgo de selección disminuye</strong>: cuantas más VI se controlan simultáneamente, menor amenaza de variables enmascaradas.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>ANOVA de dos factores (o más). Permite evaluar efectos principales e interacciones entre las VI.</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_pros_factorial"></div>
+</div>
+
+<!-- ══════════════════════ PROSP UNICO ══════════════════════ -->
+<div id="pros_unico" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tbbg);color:var(--tb)">P3</span>Diseño Prospectivo de Grupo Único</div>
+  <div class="page-sub">Modelos predictivos y gran tamaño muestral · Cap. 10</div>
+
+  <div class="callout info"><strong>Clave:</strong> Se aumenta el tamaño de la muestra (validez externa) y el número de VI (validez interna). Los valores de las VI deben estar bien representados en la muestra. Especialmente útil para construir <strong>modelos predictivos</strong>.</div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Validez externa</h3>
+      <p>El gran tamaño muestral permite <strong>generalizar</strong> los resultados a la población.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Validez interna</h3>
+      <p>El mayor número de VI controladas <strong>reduce la amenaza</strong> de variables enmascaradas.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>Regresión múltiple. Cada VI entra como predictor del criterio (VD).</p>
+    </div>
+  </div>
+
+  <div class="callout warn"><strong>Diferencia con el retrospectivo de grupo único:</strong> En el prospectivo, la VI se mide <em>antes</em> que la VD (el hecho aún no ha ocurrido cuando empieza el estudio). En el retrospectivo, tanto VI como VD ya ocurrieron.</div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_pros_unico"></div>
+</div>
+
+<!-- ══════════════════════ CUASI INTRO ══════════════════════ -->
+<div id="cuasi_intro" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tcbg);color:var(--tc)">CE</span>Diseños Cuasiexperimentales</div>
+  <div class="page-sub">Estrategia manipulativa sin asignación aleatoria · Cap. 11</div>
+
+  <div class="callout info"><strong>Objetivo:</strong> El mismo que los diseños experimentales: establecer relaciones causales entre VI y VD. Pero la <strong>asignación a los grupos no es aleatoria</strong>, lo que reduce la seguridad al establecer esa causalidad.</div>
+
+  <div class="sec">Criterios para establecer causalidad</div>
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--tc)">
+      <h3>a) Covariación</h3>
+      <p>La VI y la VD covarían sistemáticamente: cuando una cambia, la otra también lo hace.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--tc)">
+      <h3>b) Precedencia temporal</h3>
+      <p>La VI <strong>antecede</strong> a la VD en el tiempo. Causa antes que efecto.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--tc)">
+      <h3>c) Rechazo de alternativas</h3>
+      <p>Se descartan <strong>explicaciones alternativas</strong> (variables extrañas) que pudieran justificar el cambio en la VD.</p>
+    </div>
+  </div>
+
+  <div class="sec">Dos familias de diseños cuasiexperimentales</div>
+  <div class="card-grid">
+    <div class="design-card" style="border-top-color:var(--tc)" onclick="show('prepost_solo')">
+      <div class="dc-icon">📋</div>
+      <h2 style="color:var(--tc)">Diseños Pre-Post</h2>
+      <p>Se mide la VD antes y después de aplicar el tratamiento. Tres variantes según el grupo de comparación.</p>
+      <div class="tags"><span class="tag">Solo grupo</span><span class="tag">Cuasicontrol</span><span class="tag">Cohorte anterior</span></div>
+    </div>
+    <div class="design-card" style="border-top-color:var(--tc)" onclick="show('serie_simple')">
+      <div class="dc-icon">📈</div>
+      <h2 style="color:var(--tc)">Series Temporales Interrumpidas</h2>
+      <p>Múltiples medidas antes y después del tratamiento. Mayor control sobre la variabilidad natural.</p>
+      <div class="tags"><span class="tag">Simple</span><span class="tag">Con cuasicontrol</span></div>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_cuasi_intro"></div>
+</div>
+
+<!-- ══════════════════════ PRE-POST SOLO ══════════════════════ -->
+<div id="prepost_solo" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tcbg);color:var(--tc)">CE1</span>Diseño Pre-Post con un Solo Grupo</div>
+  <div class="page-sub">Medida antes y después del tratamiento · Cap. 11</div>
+
+  <div class="callout info"><strong>Estructura:</strong> Se aplica una medición <strong>antes</strong> y <strong>después</strong> de un tratamiento a un único grupo experimental. Se espera que Medida "pre" ≠ Medida "post" como consecuencia del tratamiento.</div>
+
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 560 80" font-family="Inter,sans-serif">
+      <rect x="10" y="20" width="120" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="70" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#5b21b6">Medida PRE</text>
+      <text x="70" y="54" text-anchor="middle" font-size="9" fill="#7c3aed">Grupo experimental</text>
+      <line x1="130" y1="40" x2="175" y2="40" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr_c)"/>
+      <rect x="178" y="20" width="120" height="40" rx="8" fill="#ede9fb" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="238" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#5b21b6">TRATAMIENTO</text>
+      <text x="238" y="54" text-anchor="middle" font-size="9" fill="#7c3aed">(VI)</text>
+      <line x1="298" y1="40" x2="343" y2="40" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr_c)"/>
+      <rect x="346" y="20" width="120" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="406" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#5b21b6">Medida POST</text>
+      <text x="406" y="54" text-anchor="middle" font-size="9" fill="#7c3aed">Mismo grupo</text>
+      <text x="500" y="43" font-size="20" fill="#7c3aed">?</text>
+    </svg>
+  </div>
+
+  <div class="callout warn"><strong>Gran amenaza a la validez interna:</strong> ¿El cambio en la VD (pre→post) se debe al tratamiento o a otros factores como la maduración, la historia o el efecto de la prueba?</div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Principales amenazas</h3>
+      <ul>
+        <li><strong>Historia:</strong> eventos externos que ocurren entre pre y post.</li>
+        <li><strong>Maduración:</strong> cambios naturales del sujeto con el tiempo.</li>
+        <li><strong>Efecto de la prueba:</strong> la medición pre altera la post.</li>
+        <li><strong>Regresión a la media:</strong> sujetos extremos tienden a valores más normales.</li>
+      </ul>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>Prueba <em>t</em> para muestras relacionadas (mismo grupo medido dos veces).</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_prepost_solo"></div>
+</div>
+
+<!-- ══════════════════════ PRE-POST CUASI ══════════════════════ -->
+<div id="prepost_cuasi" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tcbg);color:var(--tc)">CE2</span>Diseño Pre-Post con Grupo Cuasicontrol</div>
+  <div class="page-sub">Comparación entre grupo experimental y cuasicontrol · Cap. 11</div>
+
+  <div class="callout info"><strong>Mejora:</strong> Se añade un <strong>grupo cuasicontrol</strong> que no recibe el tratamiento (o recibe un programa placebo). La asignación a los grupos <strong>no es aleatoria</strong> (de ahí el prefijo "cuasi").</div>
+
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 620 110" font-family="Inter,sans-serif">
+      <!-- Experimental -->
+      <rect x="10" y="10" width="110" height="38" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="65" y="26" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">PRE (exp.)</text>
+      <text x="65" y="41" text-anchor="middle" font-size="9" fill="#7c3aed">G. experimental</text>
+      <line x1="120" y1="29" x2="155" y2="29" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arr_c)"/>
+      <rect x="158" y="10" width="110" height="38" rx="7" fill="#ede9fb" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="213" y="26" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">TRATAMIENTO</text>
+      <text x="213" y="41" text-anchor="middle" font-size="9" fill="#7c3aed">VI activa</text>
+      <line x1="268" y1="29" x2="303" y2="29" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arr_c)"/>
+      <rect x="306" y="10" width="110" height="38" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="361" y="26" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">POST (exp.)</text>
+      <text x="361" y="41" text-anchor="middle" font-size="9" fill="#7c3aed">Pre ≠ Post ✓</text>
+
+      <!-- Cuasicontrol -->
+      <rect x="10" y="65" width="110" height="38" rx="7" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="65" y="81" text-anchor="middle" font-size="10" font-weight="600" fill="#3d3b36">PRE (cuasi)</text>
+      <text x="65" y="96" text-anchor="middle" font-size="9" fill="#6b6860">G. cuasicontrol</text>
+      <line x1="120" y1="84" x2="155" y2="84" stroke="#a09e98" stroke-width="1.3" marker-end="url(#arr)"/>
+      <rect x="158" y="65" width="110" height="38" rx="7" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="213" y="81" text-anchor="middle" font-size="10" font-weight="600" fill="#3d3b36">PLACEBO /</text>
+      <text x="213" y="96" text-anchor="middle" font-size="9" fill="#6b6860">sin tratamiento</text>
+      <line x1="268" y1="84" x2="303" y2="84" stroke="#a09e98" stroke-width="1.3" marker-end="url(#arr)"/>
+      <rect x="306" y="65" width="110" height="38" rx="7" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="361" y="81" text-anchor="middle" font-size="10" font-weight="600" fill="#3d3b36">POST (cuasi)</text>
+      <text x="361" y="96" text-anchor="middle" font-size="9" fill="#6b6860">Pre = Post ✓</text>
+
+      <text x="450" y="50" font-size="10" fill="#7c3aed" font-weight="600">No aleatoria</text>
+      <text x="450" y="65" font-size="9" fill="#a09e98">(asignación)</text>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Mejora respecto al CE1</h3>
+      <p>El grupo cuasicontrol ayuda a descartar amenazas como la historia y la maduración, que afectarían <em>igual</em> a ambos grupos.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Limitación</h3>
+      <p>Sin asignación aleatoria, los grupos pueden diferir en variables relevantes <strong>antes</strong> del tratamiento (sesgo de selección).</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>ANOVA de dos factores con medidas repetidas en uno (factor intra: tiempo pre/post; factor inter: grupo exp. vs. cuasicontrol).</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_prepost_cuasi"></div>
+</div>
+
+<!-- ══════════════════════ PRE-POST COHORTE ══════════════════════ -->
+<div id="prepost_cohorte" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tcbg);color:var(--tc)">CE3</span>Diseño Pre-Post con Cuasicontrol en Cohorte Anterior</div>
+  <div class="page-sub">Comparación con una cohorte previa · Cap. 11</div>
+
+  <div class="callout info"><strong>Variante:</strong> El grupo cuasicontrol no es un grupo paralelo contemporáneo sino una <strong>cohorte anterior</strong> que recibió las mismas medidas pre y post antes de que existiera el tratamiento actual.</div>
+
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 700 100" font-family="Inter,sans-serif">
+      <text x="10" y="26" font-size="10" fill="#7c3aed" font-weight="600">Cuasicontrol (cohorte anterior):</text>
+      <circle cx="180" cy="40" r="8" fill="#ede9fb" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="180" y="60" text-anchor="middle" font-size="9" fill="#7c3aed">PRE</text>
+      <line x1="188" y1="40" x2="260" y2="40" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr_c)"/>
+      <circle cx="268" cy="40" r="8" fill="#ede9fb" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="268" y="60" text-anchor="middle" font-size="9" fill="#7c3aed">POST</text>
+
+      <text x="10" y="80" font-size="10" fill="#5b21b6" font-weight="600">Experimental (cohorte actual):</text>
+      <circle cx="380" cy="40" r="8" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.5"/>
+      <text x="380" y="60" text-anchor="middle" font-size="9" fill="#5b21b6">PRE</text>
+      <rect x="410" y="30" width="80" height="20" rx="5" fill="#5b21b6"/>
+      <text x="450" y="43" text-anchor="middle" font-size="9" fill="#fff">TRATAMIENTO</text>
+      <line x1="490" y1="40" x2="538" y2="40" stroke="#5b21b6" stroke-width="1.3" marker-end="url(#arr_c)"/>
+      <circle cx="546" cy="40" r="8" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.5"/>
+      <text x="546" y="60" text-anchor="middle" font-size="9" fill="#5b21b6">POST</text>
+      <text x="620" y="43" font-size="24" fill="#a09e98">→</text>
+      <text x="650" y="30" font-size="9" fill="#a09e98">tiempo</text>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Cuándo es útil</h3>
+      <p>Cuando no es posible tener un grupo cuasicontrol contemporáneo pero <strong>sí existen registros históricos</strong> de una cohorte similar.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Amenaza adicional</h3>
+      <p>Las cohortes pertenecen a <strong>momentos históricos distintos</strong>: pueden diferir en variables contextuales (cambios sociales, legislativos, etc.) que contaminen la comparación.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>ANOVA de dos factores con medidas repetidas en uno.</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_prepost_cohorte"></div>
+</div>
+
+<!-- ══════════════════════ SERIE SIMPLE ══════════════════════ -->
+<div id="serie_simple" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tcbg);color:var(--tc)">CE4</span>Diseño Simple de Serie Temporal Interrumpida</div>
+  <div class="page-sub">Extensión del pre-post con múltiples mediciones · Cap. 11</div>
+
+  <div class="callout info"><strong>Estructura:</strong> Pre₁ → Pre₂ → Pre₃ → Pre₄ → <strong>[TRATAMIENTO]</strong> → Post₅ → Post₆ → Post₇ → Post₈. Extensión del diseño pre-post con un solo grupo: en lugar de una sola medida pre y post, se toman <strong>varias</strong> en cada fase.</div>
+
+  <div class="sec">Ventajas de las múltiples mediciones</div>
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--tc)">
+      <h3>📊 Mediciones PRE extendidas</h3>
+      <p>Permiten conocer la <strong>estabilidad</strong> de la conducta, su posible <strong>carácter cíclico</strong> y la tendencia al cambio natural asociada al tiempo.</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--tc)">
+      <h3>📊 Mediciones POST extendidas</h3>
+      <p>Permiten comprobar si el cambio es <strong>estable</strong>, si está por encima de la variabilidad natural, si interfiere el ciclo previo, o si rompe con la tendencia anterior.</p>
+    </div>
+  </div>
+
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 700 90" font-family="Inter,sans-serif">
+      <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+      <!-- PRE boxes -->
+      <rect x="10" y="25" width="55" height="30" rx="6" fill="#f0efe9" stroke="#a09e98" stroke-width="1"/>
+      <text x="37" y="43" text-anchor="middle" font-size="10" fill="#3d3b36">Pre₁</text>
+      <line x1="65" y1="40" x2="80" y2="40" stroke="#a09e98" stroke-width="1" marker-end="url(#arr)"/>
+      <rect x="82" y="25" width="55" height="30" rx="6" fill="#f0efe9" stroke="#a09e98" stroke-width="1"/>
+      <text x="109" y="43" text-anchor="middle" font-size="10" fill="#3d3b36">Pre₂</text>
+      <line x1="137" y1="40" x2="152" y2="40" stroke="#a09e98" stroke-width="1" marker-end="url(#arr)"/>
+      <rect x="154" y="25" width="55" height="30" rx="6" fill="#f0efe9" stroke="#a09e98" stroke-width="1"/>
+      <text x="181" y="43" text-anchor="middle" font-size="10" fill="#3d3b36">Pre₃</text>
+      <line x1="209" y1="40" x2="224" y2="40" stroke="#a09e98" stroke-width="1" marker-end="url(#arr)"/>
+      <rect x="226" y="25" width="55" height="30" rx="6" fill="#f0efe9" stroke="#a09e98" stroke-width="1"/>
+      <text x="253" y="43" text-anchor="middle" font-size="10" fill="#3d3b36">Pre₄</text>
+      <!-- Tratamiento -->
+      <line x1="281" y1="40" x2="296" y2="40" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <rect x="298" y="18" width="90" height="44" rx="8" fill="#7c3aed"/>
+      <text x="343" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">TRATAMIENTO</text>
+      <text x="343" y="53" text-anchor="middle" font-size="9" fill="#c4b5fd">(VI aplicada)</text>
+      <line x1="388" y1="40" x2="403" y2="40" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- POST boxes -->
+      <rect x="405" y="25" width="55" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="432" y="43" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">Post₅</text>
+      <line x1="460" y1="40" x2="475" y2="40" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arr2)"/>
+      <rect x="477" y="25" width="55" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="504" y="43" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">Post₆</text>
+      <line x1="532" y1="40" x2="547" y2="40" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arr2)"/>
+      <rect x="549" y="25" width="55" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="576" y="43" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">Post₇</text>
+      <text x="620" y="43" font-size="16" fill="#7c3aed">…</text>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--err)">
+      <h3>⚠️ Amenazas residuales</h3>
+      <ul>
+        <li><strong>Validez externa:</strong> sesgo de selección de participantes.</li>
+        <li><strong>Validez interna:</strong> aparición de variables temporales contingentes (eventos que coinciden con el tratamiento).</li>
+      </ul>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>ANOVA de un factor con medidas repetidas (todas las medidas forman los niveles del factor tiempo).</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_serie_simple"></div>
+</div>
+
+<!-- ══════════════════════ SERIE CUASI ══════════════════════ -->
+<div id="serie_cuasi" class="page">
+  <div class="page-title"><span class="tema-chip" style="background:var(--tcbg);color:var(--tc)">CE5</span>Diseño de Serie Temporal con Grupo Cuasicontrol</div>
+  <div class="page-sub">El más robusto de los cuasiexperimentales · Cap. 11</div>
+
+  <div class="callout info"><strong>Estructura:</strong> Extensión del diseño pre-post con grupo cuasicontrol: se añaden múltiples mediciones pre y post en <strong>ambos grupos</strong> (experimental y cuasicontrol).</div>
+
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 700 120" font-family="Inter,sans-serif">
+      <text x="10" y="18" font-size="10" font-weight="600" fill="#5b21b6">Grupo experimental:</text>
+      <rect x="10" y="24" width="40" height="25" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="30" y="39" text-anchor="middle" font-size="9" fill="#5b21b6">Pre₁</text>
+      <line x1="50" y1="36" x2="62" y2="36" stroke="#7c3aed" stroke-width="1" marker-end="url(#arr_c)"/>
+      <rect x="64" y="24" width="40" height="25" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="84" y="39" text-anchor="middle" font-size="9" fill="#5b21b6">Pre₂</text>
+      <text x="115" y="39" font-size="14" fill="#7c3aed">…</text>
+      <rect x="140" y="24" width="40" height="25" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="160" y="39" text-anchor="middle" font-size="9" fill="#5b21b6">Pre₄</text>
+      <rect x="195" y="18" width="70" height="37" rx="7" fill="#7c3aed"/>
+      <text x="230" y="33" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">TRAT.</text>
+      <text x="230" y="47" text-anchor="middle" font-size="8" fill="#c4b5fd">(VI activa)</text>
+      <line x1="265" y1="36" x2="277" y2="36" stroke="#7c3aed" stroke-width="1" marker-end="url(#arr_c)"/>
+      <rect x="279" y="24" width="40" height="25" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="299" y="39" text-anchor="middle" font-size="9" fill="#5b21b6">Post₅</text>
+      <text x="328" y="39" font-size="14" fill="#7c3aed">…</text>
+      <rect x="348" y="24" width="40" height="25" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="368" y="39" text-anchor="middle" font-size="9" fill="#5b21b6">Post₈</text>
+
+      <text x="10" y="78" font-size="10" font-weight="600" fill="#6b6860">Grupo cuasicontrol:</text>
+      <rect x="10" y="84" width="40" height="25" rx="5" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="30" y="99" text-anchor="middle" font-size="9" fill="#6b6860">Pre₁</text>
+      <line x1="50" y1="96" x2="62" y2="96" stroke="#a09e98" stroke-width="1" marker-end="url(#arr)"/>
+      <rect x="64" y="84" width="40" height="25" rx="5" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="84" y="99" text-anchor="middle" font-size="9" fill="#6b6860">Pre₂</text>
+      <text x="115" y="99" font-size="14" fill="#a09e98">…</text>
+      <rect x="140" y="84" width="40" height="25" rx="5" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="160" y="99" text-anchor="middle" font-size="9" fill="#6b6860">Pre₄</text>
+      <rect x="195" y="78" width="70" height="37" rx="7" fill="#f0efe9" stroke="#a09e98" stroke-width="1"/>
+      <text x="230" y="93" text-anchor="middle" font-size="9" fill="#6b6860">Sin trat.</text>
+      <text x="230" y="107" text-anchor="middle" font-size="8" fill="#a09e98">(placebo)</text>
+      <line x1="265" y1="96" x2="277" y2="96" stroke="#a09e98" stroke-width="1" marker-end="url(#arr)"/>
+      <rect x="279" y="84" width="40" height="25" rx="5" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="299" y="99" text-anchor="middle" font-size="9" fill="#6b6860">Post₅</text>
+      <text x="328" y="99" font-size="14" fill="#a09e98">…</text>
+      <rect x="348" y="84" width="40" height="25" rx="5" fill="#f0efe9" stroke="#a09e98" stroke-width="1.2"/>
+      <text x="368" y="99" text-anchor="middle" font-size="9" fill="#6b6860">Post₈</text>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>✅ Mayor robustez</h3>
+      <p>Combina las ventajas de las series temporales (control de variabilidad y ciclos) con las del grupo cuasicontrol (descarta amenazas compartidas entre grupos como historia y maduración).</p>
+    </div>
+    <div class="card accent-bar" style="border-left-color:var(--t6)">
+      <h3>📊 Análisis de datos</h3>
+      <p>ANOVA de dos factores con medidas repetidas en uno (factor intra: tiempo; factor inter: grupo exp. vs. cuasicontrol).</p>
+    </div>
+  </div>
+
+  <div class="sec">Quiz rápido</div>
+  <div id="q_serie_cuasi"></div>
+</div>
+
+<!-- ══════════════════════ COMPARE ══════════════════════ -->
+<div id="compare" class="page">
+  <div class="page-title">Comparativa de Diseños</div>
+  <div class="page-sub">Resumen de características clave</div>
+
+  <div class="sec">Ex post facto Retrospectivos</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Diseño</th><th>VD varía</th><th>Grupos</th><th>Tipo de análisis</th><th>Validez interna</th><th>Validez externa</th></tr></thead>
+      <tbody>
+        <tr><td>Retrospectivo simple</td><td>No (fija)</td><td>Solo grupo clave</td><td>%, χ²</td><td>Muy baja</td><td>Baja</td></tr>
+        <tr><td>Con cuasi control</td><td>Sí</td><td>Clave + cuasicontrol</td><td>Correlaciones</td><td>Media</td><td>Media</td></tr>
+        <tr><td>Grupo único retro.</td><td>Sí</td><td>Un grupo (N grande)</td><td>Correlaciones</td><td>Media</td><td>Alta</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">Ex post facto Prospectivos</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Diseño</th><th>Nº VI</th><th>Grupos</th><th>Tipo de análisis</th><th>Sesgo retrospectivo</th></tr></thead>
+      <tbody>
+        <tr><td>Prospectivo simple</td><td>1</td><td>2 (según VI)</td><td>t / ANOVA 1 factor</td><td>Eliminado</td></tr>
+        <tr><td>Prospectivo factorial</td><td>≥2</td><td>≥4 (combinación VI)</td><td>ANOVA 2 factores</td><td>Eliminado</td></tr>
+        <tr><td>Grupo único prosp.</td><td>Varias</td><td>Uno (N grande)</td><td>Regresión múltiple</td><td>Eliminado</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">Cuasiexperimentales</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Diseño</th><th>Grupos</th><th>Mediciones</th><th>Análisis</th><th>Validez interna relativa</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-post solo grupo</td><td>1</td><td>2</td><td>t muestras relac.</td><td>Baja</td></tr>
+        <tr><td>Pre-post cuasicontrol</td><td>2</td><td>2 × 2</td><td>ANOVA 2f MR</td><td>Media</td></tr>
+        <tr><td>Pre-post cohorte ant.</td><td>2 (distintas épocas)</td><td>2 × 2</td><td>ANOVA 2f MR</td><td>Media-baja</td></tr>
+        <tr><td>Serie temporal simple</td><td>1</td><td>Múltiples</td><td>ANOVA 1f MR</td><td>Media</td></tr>
+        <tr><td>Serie temporal + cuasicontrol</td><td>2</td><td>Múltiples × 2</td><td>ANOVA 2f MR</td><td>Alta</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════ FLASHCARDS ══════════════════════ -->
+<div id="flashcards" class="page">
+  <div class="page-title">Flashcards</div>
+  <div class="page-sub">Términos y definiciones · haz clic para girar</div>
+  <div class="fc-nav">
+    <button class="btn" onclick="fcPrev()">← Anterior</button>
+    <span class="fc-count" id="fc_count">1 / 1</span>
+    <button class="btn" onclick="fcNext()">Siguiente →</button>
+    <button class="btn" onclick="fcShuffle()">🔀 Mezclar</button>
+  </div>
+  <div class="fc-scene" onclick="document.getElementById('fc_main').classList.toggle('flipped')">
+    <div class="fc" id="fc_main">
+      <div class="fc-face">
+        <div class="fc-label">Término</div>
+        <div class="fc-term" id="fc_front">—</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-label">Definición</div>
+        <div class="fc-def" id="fc_back">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ QUIZ GENERAL ══════════════════════ -->
+<div id="quiz" class="page">
+  <div class="page-title">Quiz General</div>
+  <div class="page-sub">Preguntas sobre todos los diseños del Tema 4</div>
+  <div id="q_general"></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.getAttribute('onclick')==="show('"+id+"')") b.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+// ── QUESTIONS ──
+const ALL_Q=[
+  // EPF general
+  {q:'¿Qué significa "ex post facto"?',o:['Antes de hecho','Después de hecho','Durante el hecho','Fuera del contexto'],a:1,fb:'"Ex post facto" = después de hecho. El investigador analiza causas y consecuencias de algo que ya ha ocurrido.'},
+  {q:'¿Cuál es la diferencia fundamental entre diseños retrospectivos y prospectivos?',o:['En los retrospectivos no hay VD','En los prospectivos la VD aún no ha ocurrido cuando empieza el estudio','Los prospectivos usan siempre correlaciones','Los retrospectivos asignan al azar'],a:1,fb:'Retrospectivo: VI y VD ya ocurrieron. Prospectivo: la VI ya ocurrió pero la VD está por medir.'},
+  {q:'¿Qué afirmación es correcta sobre covariación y causación?',o:['Covariación implica causación','Causación implica covariación, pero no al revés','Son sinónimos en diseños ex post facto','La covariación descarta la causación'],a:1,fb:'Que dos variables covaríen no basta para afirmar que una causa la otra. Puede haber variables enmascaradas.'},
+  // Retro simple
+  {q:'En el diseño retrospectivo simple, la VD…',o:['Varía entre participantes','Es la misma (fija) en todos los casos','Se mide antes del tratamiento','No se registra'],a:1,fb:'La VD no varía en el retrospectivo simple: todos los casos presentan el mismo valor en la VD.'},
+  {q:'¿Cuál es el análisis estadístico asociado al diseño retrospectivo simple?',o:['ANOVA de dos factores','Regresión múltiple','Porcentajes y chi cuadrado','Prueba t para muestras relacionadas'],a:2,fb:'El diseño retrospectivo simple usa porcentajes y χ² porque busca coincidencias categóricas.'},
+  {q:'La principal debilidad del diseño retrospectivo simple es…',o:['Que usa muestras muy grandes','Que solo observa coincidencias sin poder descartar explicaciones alternativas','Que no se mide ninguna VD','Que manipula la VI'],a:1,fb:'Solo se detectan coincidencias entre VD fija y VI, lo que hace muy difícil descartar otras explicaciones.'},
+  // Retro cuasi
+  {q:'¿Qué mejora el diseño retrospectivo con cuasicontrol respecto al simple?',o:['Elimina la VI','Pasa de coincidencias a covariaciones','Hace la asignación aleatoria','Usa regresión múltiple'],a:1,fb:'Al tener un grupo cuasicontrol (donde la VD es 0), se puede analizar covariación en vez de mera coincidencia.'},
+  {q:'¿Qué función tienen las variables controladas (VC) en el diseño con cuasicontrol?',o:['Sirven de VD alternativa','Se igualan en ambos grupos para eliminar su efecto confundente','Solo se miden en el grupo clave','Se manipulan experimentalmente'],a:1,fb:'Las VC se mantienen iguales en grupo clave y cuasicontrol para que no confundan la relación VI–VD.'},
+  // Retro grupo unico
+  {q:'¿Qué validez mejora principalmente el diseño retrospectivo de grupo único respecto al de cuasicontrol?',o:['La validez interna','La validez externa','La validez de constructo','La fiabilidad inter-jueces'],a:1,fb:'Al usar una muestra grande y variada, se mejora la generalización de resultados (validez externa).'},
+  // Prospectivo simple
+  {q:'¿Qué característica distingue a los diseños prospectivos de los retrospectivos?',o:['La VD ya ocurrió','La VI antecede a la VD','No se mide la VD','Se hace asignación aleatoria'],a:1,fb:'En los diseños prospectivos la VI se mide antes de la VD, lo que elimina el sesgo retrospectivo.'},
+  {q:'¿Qué son los "grupos naturales" en un diseño prospectivo simple?',o:['Grupos formados al azar','Grupos cuyas características de interés (VI) vienen dadas de forma natural','Grupos experimentales con placebo','Grupos de cohorte anterior'],a:1,fb:'Los grupos naturales son aquellos donde la VI es una característica ya existente en los participantes (sexo, nivel educativo, diagnóstico, etc.).'},
+  {q:'¿Cuál es el análisis estadístico típico del diseño prospectivo simple?',o:['χ² y porcentajes','Correlaciones','Diferencia de medias o ANOVA de un factor','Regresión logística'],a:2,fb:'Se comparan grupos (formados según VI) en la VD → diferencia de medias o ANOVA.'},
+  // Prospectivo factorial
+  {q:'¿Qué ventaja tiene el diseño prospectivo factorial sobre el simple?',o:['Usa menos participantes','Al cruzar varias VI, reduce el riesgo de variables enmascaradas','Elimina la VD','Permite asignación aleatoria'],a:1,fb:'Cuantas más VI se cruzan, menor es la amenaza de sesgo de selección, ya que se controlan más fuentes de variabilidad.'},
+  // Cuasiexperimentales
+  {q:'¿Cuál es la diferencia clave entre un experimento puro y un cuasiexperimento?',o:['El cuasiexperimento no aplica tratamiento','El cuasiexperimento no realiza asignación aleatoria a los grupos','El cuasiexperimento no mide la VD','El cuasiexperimento usa solo correlaciones'],a:1,fb:'En ambos se aplica un tratamiento (VI), pero el cuasiexperimento no puede asignar aleatoriamente los participantes a las condiciones.'},
+  {q:'¿Cuáles son los tres criterios para establecer causalidad en un cuasiexperimento?',o:['Validez, fiabilidad y replicabilidad','Covariación, precedencia temporal de la VI y rechazo de alternativas','Muestra grande, doble ciego y grupo placebo','Asignación aleatoria, bloqueo y equilibrado'],a:1,fb:'Los tres criterios son: a) covariación VI–VD, b) VI antecede a VD, c) se descartan explicaciones alternativas.'},
+  {q:'En el diseño pre-post con un solo grupo, la principal amenaza a la validez interna es…',o:['El efecto placebo','No poder atribuir con seguridad el cambio pre-post al tratamiento','La baja validez externa','El tamaño insuficiente de la muestra'],a:1,fb:'Sin grupo de comparación, no podemos descartar que el cambio se deba a la historia, maduración u otros factores.'},
+  {q:'¿Qué función cumple el grupo cuasicontrol en el diseño pre-post con cuasicontrol?',o:['Recibir un tratamiento más intenso','Servir como referencia para descartar amenazas compartidas (historia, maduración)','Asignarse al azar a la condición experimental','Actuar como línea base para el grupo experimental'],a:1,fb:'El cuasicontrol experimenta las mismas condiciones salvo el tratamiento, permitiendo descartar factores externos.'},
+  {q:'¿Qué aportan las mediciones múltiples en una serie temporal interrumpida?',o:['Mayor validez de constructo','Conocimiento de la estabilidad, ciclos y tendencias antes y después del tratamiento','Permiten la asignación aleatoria','Eliminan el sesgo de selección'],a:1,fb:'Las medidas pre extendidas muestran la línea base real de la conducta; las post extendidas permiten ver si el cambio es estable y supera la variabilidad natural.'},
+  {q:'¿Cuál es el diseño cuasiexperimental más robusto en cuanto a validez interna?',o:['Pre-post con un solo grupo','Diseño de serie temporal simple','Diseño de serie temporal con grupo cuasicontrol','Pre-post con cohorte anterior'],a:2,fb:'La serie temporal con cuasicontrol combina las ventajas de las mediciones múltiples (control de ciclos y variabilidad) con las del grupo de comparación.'},
+  {q:'¿Qué amenaza específica tiene el diseño pre-post con cuasicontrol en cohorte anterior?',o:['La falta de medida post','Que las cohortes pertenecen a momentos históricos distintos, pudiendo diferir en variables contextuales','Que no tiene grupo de comparación','Que la asignación es siempre aleatoria'],a:1,fb:'La cohorte anterior vivió en un contexto histórico diferente (leyes, tecnología, cultura distintas), lo que puede contaminar la comparación.'},
+];
+
+const SEC_Q={
+  q_epf_intro:[ALL_Q[0],ALL_Q[1],ALL_Q[2]],
+  q_retro_simple:[ALL_Q[3],ALL_Q[4],ALL_Q[5]],
+  q_retro_cuasi:[ALL_Q[6],ALL_Q[7]],
+  q_retro_unico:[ALL_Q[8]],
+  q_pros_simple:[ALL_Q[9],ALL_Q[10],ALL_Q[11]],
+  q_pros_factorial:[ALL_Q[12]],
+  q_pros_unico:[ALL_Q[11],ALL_Q[9]],
+  q_cuasi_intro:[ALL_Q[13],ALL_Q[14]],
+  q_prepost_solo:[ALL_Q[15]],
+  q_prepost_cuasi:[ALL_Q[16]],
+  q_prepost_cohorte:[ALL_Q[19]],
+  q_serie_simple:[ALL_Q[17]],
+  q_serie_cuasi:[ALL_Q[18]],
+  q_general: ALL_Q,
+};
+
+const quizState={};
+function initQuiz(containerId, questions){
+  if(!questions||questions.length===0) return;
+  const state={qs:questions,idx:0,score:0,answered:false};
+  quizState[containerId]=state;
+  renderQuiz(containerId);
+}
+function renderQuiz(cid){
+  const s=quizState[cid];
+  if(!s) return;
+  const q=s.qs[s.idx];
+  const letters=['A','B','C','D'];
+  const html=`
+    <div class="quiz-wrap">
+      <div class="quiz-header">
+        <h3>❓ Pregunta</h3>
+        <span class="quiz-prog">${s.idx+1} / ${s.qs.length}</span>
+      </div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="opts">
+        ${q.o.map((o,i)=>`<button class="opt" onclick="answerQ('${cid}',${i})" id="${cid}_opt${i}">
+          <span class="opt-letter">${letters[i]}</span>${o}
+        </button>`).join('')}
+      </div>
+      <div class="feedback" id="${cid}_fb"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="prevQ('${cid}')" ${s.idx===0?'disabled':''}>← Anterior</button>
+        <button class="btn primary" onclick="nextQ('${cid}')" id="${cid}_next" style="display:none">Siguiente →</button>
+        <span class="score-pill" id="${cid}_score">Aciertos: ${s.score}/${s.qs.length}</span>
+      </div>
+    </div>`;
+  document.getElementById(cid).innerHTML=html;
+}
+function answerQ(cid,chosen){
+  const s=quizState[cid];
+  if(s.answered) return;
+  s.answered=true;
+  const q=s.qs[s.idx];
+  const correct=q.a===chosen;
+  if(correct) s.score++;
+  document.querySelectorAll(`#${cid} .opt`).forEach((b,i)=>{
+    b.classList.add('locked');
+    if(i===q.a) b.classList.add('correct');
+    else if(i===chosen&&!correct) b.classList.add('wrong');
+  });
+  const fb=document.getElementById(cid+'_fb');
+  fb.textContent=q.fb;
+  fb.className='feedback show '+(correct?'ok':'err');
+  document.getElementById(cid+'_score').textContent=`Aciertos: ${s.score}/${s.qs.length}`;
+  const nxt=document.getElementById(cid+'_next');
+  if(nxt) nxt.style.display='inline-block';
+}
+function nextQ(cid){
+  const s=quizState[cid];
+  if(s.idx<s.qs.length-1){s.idx++;s.answered=false;renderQuiz(cid);}
+}
+function prevQ(cid){
+  const s=quizState[cid];
+  if(s.idx>0){s.idx--;s.answered=false;renderQuiz(cid);}
+}
+
+// init all quizzes
+Object.keys(SEC_Q).forEach(cid=>{
+  const el=document.getElementById(cid);
+  if(el) initQuiz(cid, SEC_Q[cid]);
+});
+
+// ── FLASHCARDS ──
+const CARDS=[
+  {t:'Ex post facto',d:'Literalmente "después de hecho". Diseños en los que el fenómeno ya ocurrió antes del inicio del estudio. No se manipula la VI.'},
+  {t:'Diseño retrospectivo simple',d:'VD fija (no varía). Se buscan coincidencias con posibles VI hacia atrás. Solo se observan coincidencias: es el diseño ex post facto más débil.'},
+  {t:'Diseño retrospectivo con cuasicontrol',d:'La VD sí varía. Hay grupo clave y cuasicontrol. Se analizan covariaciones en lugar de meras coincidencias. Mayor validez interna que el simple.'},
+  {t:'Diseño retrospectivo de grupo único',d:'Un único grupo grande (N elevado). La VD varía. Se calculan correlaciones entre VI y VD. Misma validez interna que el de cuasicontrol, pero mejor validez externa.'},
+  {t:'Diseño prospectivo simple',d:'Se forman grupos según una VI natural (ya existente). Luego se mide la VD. Elimina el sesgo retrospectivo. Análisis: diferencia de medias o ANOVA.'},
+  {t:'Grupos naturales',d:'Grupos cuyos valores de la VI son características preexistentes de los participantes (sexo, diagnóstico, nivel educativo). No hay manipulación.'},
+  {t:'Diseño prospectivo factorial',d:'Dos o más VI. Los grupos se forman combinando todos los niveles de las VI. Cuantas más VI se cruzan, menor riesgo de variables enmascaradas. Análisis: ANOVA factorial.'},
+  {t:'Diseño prospectivo de grupo único',d:'Muestra grande con valores bien representados de todas las VI. Permite modelos predictivos. Análisis: regresión múltiple.'},
+  {t:'Covariación',d:'Las variables cambian juntas de forma sistemática. Condición necesaria pero no suficiente para la causalidad.'},
+  {t:'Variable enmascarada',d:'Tercera variable que puede explicar la relación observada entre VI y VD, amenazando la validez interna.'},
+  {t:'Diseño cuasiexperimental',d:'Diseño con tratamiento (VI manipulada) pero sin asignación aleatoria. Menor seguridad causal que el experimento puro.'},
+  {t:'Diseño pre-post con un solo grupo',d:'Medida pre → tratamiento → medida post. Un único grupo. Grandes amenazas a la validez interna (historia, maduración, efecto de la prueba).'},
+  {t:'Diseño pre-post con cuasicontrol',d:'Grupo experimental (con tratamiento) y cuasicontrol (sin tratamiento). Asignación no aleatoria. Análisis: ANOVA 2 factores con MR.'},
+  {t:'Diseño pre-post con cohorte anterior',d:'El grupo cuasicontrol es una cohorte de una época anterior. Amenaza: diferencias históricas entre cohortes.'},
+  {t:'Serie temporal interrumpida simple',d:'Múltiples medidas pre y post con un solo grupo. Permite conocer estabilidad, ciclos y tendencias. Amenaza: variables temporales contingentes.'},
+  {t:'Serie temporal interrumpida con cuasicontrol',d:'Múltiples medidas pre y post en dos grupos (experimental y cuasicontrol). El diseño cuasiexperimental más robusto.'},
+  {t:'Validez interna (cuasiexperimentos)',d:'Grado de seguridad al atribuir los cambios en la VD al tratamiento (VI) y no a otras causas. Se mejora añadiendo grupos de comparación y mediciones múltiples.'},
+  {t:'Validez externa (cuasiexperimentos)',d:'Grado en que los resultados pueden generalizarse a otras personas, contextos o momentos. Se mejora con muestras grandes y representativas.'},
+];
+let fcIdx=0, fcOrder=[...Array(CARDS.length).keys()];
+function renderFC(){
+  const c=CARDS[fcOrder[fcIdx]];
+  document.getElementById('fc_front').textContent=c.t;
+  document.getElementById('fc_back').textContent=c.d;
+  document.getElementById('fc_count').textContent=`${fcIdx+1} / ${CARDS.length}`;
+  document.getElementById('fc_main').classList.remove('flipped');
+}
+function fcNext(){if(fcIdx<CARDS.length-1){fcIdx++;renderFC();}}
+function fcPrev(){if(fcIdx>0){fcIdx--;renderFC();}}
+function fcShuffle(){fcOrder=fcOrder.sort(()=>Math.random()-.5);fcIdx=0;renderFC();}
+
+renderFC();
+</script>
+</body>
+</html>
